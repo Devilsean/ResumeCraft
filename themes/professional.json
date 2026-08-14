@@ -1,11 +1,11 @@
 {
   "name": "专业",
   "colors": {
-    "primary": "#2563EB",
-    "text": "#1F2937",
-    "secondary": "#6B7280",
+    "primary": "#1E3A5F",
+    "text": "#1F2933",
+    "secondary": "#64748B",
     "background": "#FFFFFF",
-    "accent": "#EFF6FF"
+    "accent": "#E8F0F7"
   },
   "fonts": {
     "heading": "'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif",

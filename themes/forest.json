@@ -1,11 +1,11 @@
 {
   "name": "森林",
   "colors": {
-    "primary": "#059669",
-    "text": "#1F2937",
-    "secondary": "#4B5563",
-    "background": "#FDFDFD",
-    "accent": "#ECFDF5"
+    "primary": "#285943",
+    "text": "#24352C",
+    "secondary": "#64756B",
+    "background": "#FAFAF7",
+    "accent": "#E8F0EA"
   },
   "fonts": {
     "heading": "'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif",
