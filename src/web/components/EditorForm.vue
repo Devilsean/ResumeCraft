@@ -400,18 +400,33 @@ function onPhotoUpload(e: Event) {
 
 .form-section {
   margin-bottom: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.form-section:last-child {
+  border-bottom: none;
 }
 
 .section-header {
-  font-size: 15px;
+  font-size: 12px;
   font-weight: 600;
-  color: #1f2937;
-  margin-bottom: 12px;
+  color: #374151;
+  margin-bottom: 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-bottom: 8px;
-  border-bottom: 1px solid #e5e7eb;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.section-header-clickable {
+  cursor: pointer;
+  user-select: none;
+}
+
+.section-header-clickable:hover {
+  color: #1f2937;
 }
 
 .form-row {
@@ -420,28 +435,31 @@ function onPhotoUpload(e: Event) {
 
 .form-row label {
   display: block;
-  font-size: 12px;
-  color: #6b7280;
-  margin-bottom: 4px;
+  font-size: 11px;
+  color: #9ca3af;
+  margin-bottom: 5px;
   font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
 }
 
 .form-row input,
 .form-row textarea {
   width: 100%;
   padding: 8px 12px;
-  border: 1px solid #d1d5db;
+  border: 1px solid #e5e7eb;
   border-radius: 6px;
   font-size: 14px;
-  transition: border-color 0.2s;
+  transition: all 0.15s;
   background: #fff;
+  color: #1f2937;
 }
 
 .form-row input:focus,
 .form-row textarea:focus {
   outline: none;
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  border-color: #9ca3af;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
 }
 
 .form-row textarea {
@@ -452,7 +470,7 @@ function onPhotoUpload(e: Event) {
 /* ── 照片上传 ── */
 .photo-input {
   display: flex;
-  gap: 6px;
+  gap: 8px;
   align-items: center;
 }
 
@@ -468,9 +486,9 @@ function onPhotoUpload(e: Event) {
 .btn-upload {
   flex-shrink: 0;
   padding: 7px 12px;
-  background: #f3f4f6;
-  color: #374151;
-  border: 1px solid #d1d5db;
+  background: #fff;
+  color: #6b7280;
+  border: 1px solid #e5e7eb;
   border-radius: 6px;
   font-size: 12px;
   cursor: pointer;
@@ -479,7 +497,9 @@ function onPhotoUpload(e: Event) {
 }
 
 .btn-upload:hover {
-  background: #e5e7eb;
+  background: #f9fafb;
+  border-color: #d1d5db;
+  color: #374151;
 }
 
 .btn-clear-photo {
@@ -488,8 +508,8 @@ function onPhotoUpload(e: Event) {
   height: 30px;
   padding: 0;
   background: #fff;
-  color: #ef4444;
-  border: 1px solid #fca5a5;
+  color: #9ca3af;
+  border: 1px solid #e5e7eb;
   border-radius: 6px;
   font-size: 13px;
   cursor: pointer;
@@ -498,18 +518,20 @@ function onPhotoUpload(e: Event) {
 
 .btn-clear-photo:hover {
   background: #fef2f2;
+  border-color: #fca5a5;
+  color: #ef4444;
 }
 
 .photo-preview {
-  margin-top: 8px;
+  margin-top: 10px;
 }
 
 .photo-preview img {
-  width: 72px;
-  height: 72px;
+  width: 64px;
+  height: 64px;
   object-fit: cover;
   border-radius: 50%;
-  border: 2px solid #e5e7eb;
+  border: 2px solid #f5f5f5;
 }
 
 .form-grid {
@@ -519,11 +541,16 @@ function onPhotoUpload(e: Event) {
 }
 
 .entry-card {
-  background: #f9fafb;
-  border: 1px solid #e5e7eb;
+  background: #fafafa;
+  border: 1px solid #f0f0f0;
   border-radius: 8px;
   padding: 14px;
   margin-bottom: 12px;
+  transition: all 0.15s;
+}
+
+.entry-card:hover {
+  border-color: #e5e7eb;
 }
 
 .entry-card.compact {
@@ -534,14 +561,14 @@ function onPhotoUpload(e: Event) {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .entry-index {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
-  color: #2563eb;
-  background: #eff6ff;
+  color: #9ca3af;
+  background: #f5f5f5;
   padding: 2px 8px;
   border-radius: 10px;
 }
@@ -552,21 +579,23 @@ function onPhotoUpload(e: Event) {
 }
 
 .entry-actions button {
-  width: 28px;
-  height: 28px;
-  border: 1px solid #d1d5db;
+  width: 26px;
+  height: 26px;
+  border: 1px solid transparent;
   border-radius: 4px;
-  background: #fff;
+  background: transparent;
   cursor: pointer;
-  font-size: 12px;
+  font-size: 11px;
   display: flex;
   align-items: center;
   justify-content: center;
   transition: all 0.15s;
+  color: #9ca3af;
 }
 
 .entry-actions button:hover:not(:disabled) {
-  background: #f3f4f6;
+  background: #f0f0f0;
+  color: #6b7280;
 }
 
 .entry-actions button:disabled {
@@ -575,105 +604,118 @@ function onPhotoUpload(e: Event) {
 }
 
 .highlights-section {
-  margin-top: 10px;
+  margin-top: 12px;
 }
 
 .highlights-section > label {
   display: block;
-  font-size: 12px;
-  color: #6b7280;
-  margin-bottom: 6px;
+  font-size: 11px;
+  color: #9ca3af;
+  margin-bottom: 8px;
   font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
 }
 
 .highlight-row {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   margin-bottom: 6px;
 }
 
 .highlight-bullet {
-  color: #2563eb;
+  color: #d1d5db;
   font-weight: bold;
   flex-shrink: 0;
+  font-size: 14px;
 }
 
 .highlight-row input {
   flex: 1;
   padding: 6px 10px;
-  border: 1px solid #d1d5db;
+  border: 1px solid #e5e7eb;
   border-radius: 6px;
   font-size: 13px;
+  transition: all 0.15s;
 }
 
 .highlight-row input:focus {
   outline: none;
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  border-color: #9ca3af;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
 }
 
 .btn-add {
-  font-size: 13px;
-  padding: 4px 12px;
-  border: 1px dashed #2563eb;
+  font-size: 12px;
+  padding: 5px 12px;
+  border: 1px dashed #d1d5db;
   border-radius: 6px;
-  background: #eff6ff;
-  color: #2563eb;
+  background: #fafafa;
+  color: #6b7280;
   cursor: pointer;
   transition: all 0.15s;
 }
 
 .btn-add:hover {
-  background: #dbeafe;
+  background: #f5f5f5;
+  border-color: #9ca3af;
+  color: #374151;
 }
 
 .btn-add-sm {
-  font-size: 12px;
-  padding: 2px 8px;
-  border: 1px dashed #2563eb;
+  font-size: 11px;
+  padding: 3px 8px;
+  border: 1px dashed #e5e7eb;
   border-radius: 4px;
-  background: #eff6ff;
-  color: #2563eb;
+  background: transparent;
+  color: #9ca3af;
   cursor: pointer;
-  margin-top: 4px;
+  margin-top: 6px;
+  transition: all 0.15s;
 }
 
 .btn-add-sm:hover {
-  background: #dbeafe;
+  background: #fafafa;
+  border-color: #9ca3af;
+  color: #6b7280;
 }
 
 .btn-danger {
-  width: 28px;
-  height: 28px;
-  border: 1px solid #fca5a5;
+  width: 26px;
+  height: 26px;
+  border: none;
   border-radius: 4px;
-  background: #fef2f2;
-  color: #ef4444;
+  background: transparent;
+  color: #d1d5db;
   cursor: pointer;
   font-size: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: all 0.15s;
 }
 
 .btn-danger:hover {
-  background: #fee2e2;
+  background: #fef2f2;
+  color: #ef4444;
 }
 
 .btn-danger-sm {
-  font-size: 12px;
-  padding: 2px 8px;
-  border: 1px solid #fca5a5;
+  font-size: 11px;
+  padding: 3px 8px;
+  border: none;
   border-radius: 4px;
-  background: #fef2f2;
-  color: #ef4444;
+  background: transparent;
+  color: #d1d5db;
   cursor: pointer;
   margin-top: 6px;
+  transition: all 0.15s;
 }
 
 .btn-danger-sm:hover {
-  background: #fee2e2;
+  background: #fef2f2;
+  color: #ef4444;
 }
 
 .btn-icon {
@@ -681,10 +723,11 @@ function onPhotoUpload(e: Event) {
   height: 22px;
   border: none;
   background: none;
-  color: #9ca3af;
+  color: #d1d5db;
   cursor: pointer;
   font-size: 12px;
   flex-shrink: 0;
+  transition: color 0.15s;
 }
 
 .btn-icon:hover {
@@ -702,74 +745,79 @@ function onPhotoUpload(e: Event) {
   border: none;
   border-bottom: 1px dashed #d1d5db;
   background: transparent;
-  font-size: 15px;
+  font-size: 12px;
   font-weight: 600;
-  color: #1f2937;
+  color: #374151;
   padding: 0 2px;
   width: auto;
   min-width: 60px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
 }
 
 .inline-edit:focus {
   outline: none;
-  border-bottom-color: #2563eb;
+  border-bottom-color: #374151;
 }
 
 .btn-add-section {
   width: 100%;
-  padding: 10px;
-  border: 2px dashed #d1d5db;
+  padding: 12px;
+  border: 1px dashed #e5e7eb;
   border-radius: 8px;
-  background: #f9fafb;
-  color: #6b7280;
-  font-size: 14px;
+  background: transparent;
+  color: #9ca3af;
+  font-size: 13px;
   cursor: pointer;
   transition: all 0.15s;
 }
 
 .btn-add-section:hover {
-  border-color: #2563eb;
-  color: #2563eb;
-  background: #eff6ff;
+  border-color: #9ca3af;
+  color: #6b7280;
+  background: #fafafa;
 }
 
 .add-section-popup {
   background: #fff;
-  border: 1px solid #d1d5db;
+  border: 1px solid #f0f0f0;
   border-radius: 8px;
   padding: 14px;
-  margin-top: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  margin-top: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
 .popup-title {
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
-  color: #1f2937;
-  margin-bottom: 10px;
+  color: #374151;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
 }
 
 .popup-options {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
   margin-bottom: 12px;
 }
 
 .popup-option {
-  padding: 5px 12px;
-  border: 1px solid #d1d5db;
+  padding: 6px 12px;
+  border: 1px solid #e5e7eb;
   border-radius: 6px;
-  background: #f9fafb;
+  background: #fafafa;
   font-size: 13px;
   cursor: pointer;
   transition: all 0.15s;
+  color: #6b7280;
 }
 
 .popup-option:hover:not(:disabled) {
-  border-color: #2563eb;
-  background: #eff6ff;
-  color: #2563eb;
+  border-color: #374151;
+  background: #374151;
+  color: #fff;
 }
 
 .popup-option:disabled {
@@ -785,25 +833,31 @@ function onPhotoUpload(e: Event) {
 
 .popup-input {
   flex: 1;
-  padding: 6px 10px;
-  border: 1px solid #d1d5db;
+  padding: 7px 10px;
+  border: 1px solid #e5e7eb;
   border-radius: 6px;
   font-size: 13px;
 }
 
 .popup-input:focus {
   outline: none;
-  border-color: #2563eb;
+  border-color: #9ca3af;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
 }
 
 .popup-confirm {
-  padding: 6px 14px;
+  padding: 7px 14px;
   border: none;
   border-radius: 6px;
-  background: #2563eb;
+  background: #374151;
   color: #fff;
   font-size: 13px;
   cursor: pointer;
+  transition: background 0.15s;
+}
+
+.popup-confirm:hover:not(:disabled) {
+  background: #1f2937;
 }
 
 .popup-confirm:disabled {
@@ -813,24 +867,25 @@ function onPhotoUpload(e: Event) {
 
 .popup-cancel {
   width: 100%;
-  padding: 6px;
+  padding: 7px;
   border: none;
   border-radius: 6px;
-  background: none;
-  color: #6b7280;
+  background: transparent;
+  color: #9ca3af;
   font-size: 13px;
   cursor: pointer;
+  transition: color 0.15s;
 }
 
 .popup-cancel:hover {
-  color: #1f2937;
+  color: #6b7280;
 }
 
 /* 联系字段行 */
 .contact-row {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   margin-bottom: 8px;
 }
 
@@ -848,72 +903,78 @@ function onPhotoUpload(e: Event) {
 .contact-visible span {
   font-size: 13px;
   line-height: 1;
+  color: #d1d5db;
 }
 
 .contact-label {
-  width: 80px;
+  width: 70px;
   flex-shrink: 0;
-  font-size: 13px;
+  font-size: 12px;
+  border: none;
+  border-bottom: 1px dashed #d1d5db;
+  background: transparent;
+  padding: 2px 4px;
+  color: #6b7280;
+}
+
+.contact-label:focus {
+  outline: none;
+  border-bottom-color: #374151;
 }
 
 .contact-icon-input {
-  width: 32px;
+  width: 30px;
   flex-shrink: 0;
-  padding: 6px 4px;
-  border: 1px solid #d1d5db;
+  padding: 5px 4px;
+  border: 1px solid #e5e7eb;
   border-radius: 6px;
-  font-size: 13px;
+  font-size: 12px;
   text-align: center;
+  background: #fafafa;
 }
 
 .contact-icon-input:focus {
   outline: none;
-  border-color: #2563eb;
+  border-color: #9ca3af;
 }
 
 .contact-value {
   flex: 1;
   min-width: 0;
   padding: 6px 10px;
-  border: 1px solid #d1d5db;
+  border: 1px solid #e5e7eb;
   border-radius: 6px;
   font-size: 13px;
+  transition: all 0.15s;
 }
 
 .contact-value:focus {
   outline: none;
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  border-color: #9ca3af;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
 }
 
 /* 产出分组卡片 */
 .groups-section {
-  margin-top: 10px;
+  margin-top: 12px;
 }
 
 .groups-section > label {
   display: block;
-  font-size: 12px;
-  color: #6b7280;
-  margin-bottom: 6px;
+  font-size: 11px;
+  color: #9ca3af;
+  margin-bottom: 8px;
   font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
 }
 
 .group-card {
   background: #fff;
-  border: 1px dashed #c7d2fe;
+  border: 1px dashed #e5e7eb;
 }
 
 /* 区块管理 */
-.section-header-clickable {
-  cursor: pointer;
-  user-select: none;
-}
-
-.section-header-clickable:hover {
-  border-bottom-color: #2563eb;
-}
-
 .toggle-icon {
   font-size: 12px;
   color: #9ca3af;
@@ -929,16 +990,17 @@ function onPhotoUpload(e: Event) {
   font-size: 13px;
   color: #9ca3af;
   margin: 0;
-  padding: 8px 0;
+  padding: 12px 0;
+  text-align: center;
 }
 
 .manager-row {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 8px;
-  background: #f9fafb;
-  border: 1px solid #e5e7eb;
+  padding: 8px 10px;
+  background: #fafafa;
+  border: 1px solid #f0f0f0;
   border-radius: 6px;
 }
 
@@ -954,29 +1016,44 @@ function onPhotoUpload(e: Event) {
 }
 
 .visibility-dot {
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1;
+  color: #d1d5db;
+}
+
+.visibility-dot.off {
+  color: #e5e7eb;
 }
 
 .manager-label {
   flex: 1;
   min-width: 0;
+  font-size: 12px;
+  border: none;
+  border-bottom: 1px dashed transparent;
+  background: transparent;
+  padding: 2px 4px;
+}
+
+.manager-label:focus {
+  outline: none;
+  border-bottom-color: #374151;
 }
 
 .manager-column {
-  padding: 4px 6px;
-  border: 1px solid #d1d5db;
+  padding: 4px 8px;
+  border: 1px solid #e5e7eb;
   border-radius: 4px;
-  font-size: 12px;
+  font-size: 11px;
   background: #fff;
-  color: #374151;
+  color: #6b7280;
   cursor: pointer;
   flex-shrink: 0;
 }
 
 .manager-column:focus {
   outline: none;
-  border-color: #2563eb;
+  border-color: #9ca3af;
 }
 
 .manager-actions {
@@ -988,19 +1065,21 @@ function onPhotoUpload(e: Event) {
 .manager-actions button {
   width: 24px;
   height: 24px;
-  border: 1px solid #d1d5db;
+  border: none;
   border-radius: 4px;
-  background: #fff;
+  background: transparent;
   cursor: pointer;
-  font-size: 11px;
+  font-size: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
   transition: all 0.15s;
+  color: #d1d5db;
 }
 
 .manager-actions button:hover:not(:disabled) {
-  background: #f3f4f6;
+  background: #f0f0f0;
+  color: #6b7280;
 }
 
 .manager-actions button:disabled {
@@ -1010,19 +1089,19 @@ function onPhotoUpload(e: Event) {
 
 .btn-reset {
   align-self: flex-start;
-  font-size: 12px;
+  font-size: 11px;
   padding: 4px 10px;
-  border: 1px solid #d1d5db;
+  border: 1px solid #e5e7eb;
   border-radius: 6px;
   background: #fff;
-  color: #6b7280;
+  color: #9ca3af;
   cursor: pointer;
   transition: all 0.15s;
 }
 
 .btn-reset:hover {
-  border-color: #2563eb;
-  color: #2563eb;
-  background: #eff6ff;
+  border-color: #9ca3af;
+  color: #6b7280;
+  background: #fafafa;
 }
 </style>
