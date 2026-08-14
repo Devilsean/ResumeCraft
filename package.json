@@ -7,6 +7,7 @@
     "resume": "./dist/cli/index.js"
   },
   "scripts": {
+    "prebuild": "npm audit",
     "build:cli": "tsc",
     "build:web": "vite build src/web",
     "dev:web": "vite src/web",
