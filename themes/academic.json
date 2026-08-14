@@ -1,0 +1,26 @@
+{
+  "name": "学术",
+  "colors": {
+    "primary": "#374151",
+    "text": "#1F2937",
+    "secondary": "#6B7280",
+    "background": "#FFFFFF",
+    "accent": "#F9FAFB"
+  },
+  "fonts": {
+    "heading": "'Noto Serif SC', 'SimSun', serif",
+    "body": "'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+  },
+  "spacing": {
+    "section": "28px",
+    "item": "18px",
+    "line": "1.75"
+  },
+  "style": {
+    "bulletStyle": "circle",
+    "titleAlign": "left",
+    "titleTransform": "none",
+    "borderRadius": "none",
+    "sidebarStyle": "subtle"
+  }
+}

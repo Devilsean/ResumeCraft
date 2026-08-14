@@ -1,0 +1,26 @@
+{
+  "name": "暗夜",
+  "colors": {
+    "primary": "#60A5FA",
+    "text": "#E5E7EB",
+    "secondary": "#9CA3AF",
+    "background": "#1F2937",
+    "accent": "#374151"
+  },
+  "fonts": {
+    "heading": "'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif",
+    "body": "'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+  },
+  "spacing": {
+    "section": "24px",
+    "item": "15px",
+    "line": "1.6"
+  },
+  "style": {
+    "bulletStyle": "dash",
+    "titleAlign": "left",
+    "titleTransform": "uppercase",
+    "borderRadius": "medium",
+    "sidebarStyle": "solid"
+  }
+}

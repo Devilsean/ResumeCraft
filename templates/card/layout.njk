@@ -1,0 +1,105 @@
+{# 卡片布局模板 — 顶部头像+姓名横幅，下方内容分卡片展示 #}
+<div class="resume">
+  {# ── 顶部横幅 ── #}
+  <header class="banner">
+    {% if resume.basics.photo %}
+    <img class="photo" src="{{ resume.basics.photo }}" alt="{{ resume.basics.name }}">
+    {% endif %}
+    <div class="banner-info">
+      <h1 class="name">{{ resume.basics.name | bold }}</h1>
+      {% if resume.basics.title %}
+      <div class="title">{{ resume.basics.title | bold }}</div>
+      {% endif %}
+    </div>
+    {% if resume.basics.contact %}
+    {% include 'contact.njk' %}
+    {% endif %}
+  </header>
+
+  {# ── 主体卡片区域 ── #}
+  <div class="cards">
+    {% if resume.basics.summary %}
+    <div class="card">
+      <h2 class="card-title">个人简介</h2>
+      <div class="card-body summary">{{ resume.basics.summary | bold }}</div>
+    </div>
+    {% endif %}
+
+    {# ── 内容卡片（按 mainSections 顺序渲染）── #}
+    {% for s in mainSections %}
+    <div class="card">
+      <h2 class="card-title">{{ s.label }}</h2>
+      <div class="card-body">
+        {% if s.type == 'experience' %}
+        {# card 的经历省略 url/description，不使用通用 partial #}
+        {% for entry in s.items %}
+        <div class="entry">
+          <div class="entry-header">
+            <div>
+              <span class="entry-title">{{ entry.company | bold }}</span>
+              {% if entry.position %}
+              <span class="entry-subtitle"> · {{ entry.position }}</span>
+              {% endif %}
+            </div>
+            {% if entry.period %}
+            <span class="entry-period">{{ entry.period }}</span>
+            {% endif %}
+          </div>
+          {% if entry.groups and entry.groups | length > 0 %}
+          {% for g in entry.groups %}
+          <div class="entry-group">
+            {% if g.name %}<div class="entry-group-title">{{ g.name | bold }}</div>{% endif %}
+            <ul class="highlights">
+              {% for item in g.highlights %}{% if item %}<li>{{ item | bold }}</li>{% endif %}{% endfor %}
+            </ul>
+          </div>
+          {% endfor %}
+          {% elif entry.highlights and entry.highlights | length > 0 %}
+          <ul class="highlights">
+            {% for item in entry.highlights %}{% if item %}<li>{{ item | bold }}</li>{% endif %}{% endfor %}
+          </ul>
+          {% endif %}
+        </div>
+        {% endfor %}
+        {% elif s.type == 'education' %}
+        {% for entry in s.items %}{% include 'education-entry.njk' %}{% endfor %}
+        {% elif s.type == 'skills' %}
+        <div class="skill-tags">
+          {% for group in s.items %}
+          <span class="skill-tag-group">
+            <span class="skill-tag-category">{{ group.category }}</span>
+            {% for item in group.items %}
+            <span class="skill-tag">{{ item }}</span>
+            {% endfor %}
+          </span>
+          {% endfor %}
+        </div>
+        {% elif s.type == 'custom' %}
+        {% for entry in s.items %}
+        <div class="entry">
+          <div class="entry-header">
+            {% if entry.name %}
+            <span class="entry-title">{{ entry.name | bold }}</span>
+            {% endif %}
+            {% if entry.period or entry.year %}
+            <span class="entry-period">{{ entry.period or entry.year }}</span>
+            {% endif %}
+          </div>
+          {% if entry.description %}
+          <div class="entry-description">{{ entry.description | bold }}</div>
+          {% endif %}
+          {% if entry.highlights and entry.highlights | length > 0 %}
+          <ul class="highlights">
+            {% for item in entry.highlights %}
+            <li>{{ item | bold }}</li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+        </div>
+        {% endfor %}
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>

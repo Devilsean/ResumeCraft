@@ -1,0 +1,203 @@
+/* ========================================
+   卡片布局 — 顶部横幅 + 内容卡片（精细化版）
+   ======================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background: var(--color-accent);
+  line-height: var(--spacing-line);
+}
+
+.resume {
+  max-width: 800px;
+  margin: 0 auto;
+  min-height: 100vh;
+}
+
+/* ── 顶部横幅 ── */
+.banner {
+  background: linear-gradient(145deg, var(--color-primary), color-mix(in srgb, var(--color-primary) 80%, black));
+  color: #ffffff;
+  padding: 28px 32px 24px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.photo {
+  width: 68px;
+  height: 68px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: none;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.22), 0 0 0 6px rgba(255, 255, 255, 0.08);
+}
+
+.banner-info {
+  flex: 1;
+}
+
+.name {
+  font-family: var(--font-heading);
+  font-size: calc(var(--font-base) * 24 / 14);
+  font-weight: 700;
+  margin-bottom: 2px;
+  letter-spacing: 2px;
+}
+
+.title {
+  font-size: calc(var(--font-base) * 14 / 14);
+  opacity: 0.88;
+  letter-spacing: 0.5px;
+}
+
+.banner-contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: calc(var(--font-base) * 11 / 14);
+  width: 100%;
+  opacity: 0.88;
+  line-height: 1.6;
+}
+
+.banner-contacts span .contact-icon {
+  opacity: 0.6;
+  margin-right: 3px;
+  font-size: calc(var(--font-base) * 10 / 14);
+}
+
+/* ── 卡片区域 ── */
+.cards {
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.card {
+  background: var(--color-background);
+  border-radius: var(--border-radius, 8px);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  border-left: 3px solid var(--color-primary);
+}
+
+.card-title {
+  font-family: var(--font-heading);
+  font-size: calc(var(--font-base) * 12 / 14);
+  font-weight: 700;
+  text-transform: var(--title-transform, uppercase);
+  letter-spacing: 1.5px;
+  color: var(--color-primary);
+  padding: 12px 16px 8px;
+}
+
+.card-body {
+  padding: 8px 16px 14px;
+}
+
+.summary {
+  font-size: calc(var(--font-base) * 13 / 14);
+  color: var(--color-secondary);
+  line-height: 1.75;
+}
+
+/* ── 技能标签 ── */
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skill-tag-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+
+.skill-tag-category {
+  font-size: calc(var(--font-base) * 12 / 14);
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-right: 2px;
+}
+
+.skill-tag {
+  font-size: calc(var(--font-base) * 11 / 14);
+  padding: 2px 8px;
+  background: var(--color-accent);
+  border: 1px solid color-mix(in srgb, var(--color-primary) 18%, transparent);
+  border-radius: var(--border-radius, 4px);
+  color: var(--color-text);
+}
+
+/* ── 条目 ── */
+.entry {
+  margin-bottom: var(--spacing-item);
+  break-inside: avoid;
+}
+
+.entry:last-child {
+  margin-bottom: 0;
+}
+
+.entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 4px;
+}
+
+.entry-title {
+  font-family: var(--font-heading);
+  font-size: calc(var(--font-base) * 14 / 14);
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.entry-subtitle {
+  font-size: calc(var(--font-base) * 13 / 14);
+  color: var(--color-secondary);
+}
+
+.entry-period {
+  font-size: calc(var(--font-base) * 12 / 14);
+  color: var(--color-secondary);
+  white-space: nowrap;
+  letter-spacing: 0.3px;
+}
+
+.entry-description {
+  font-size: calc(var(--font-base) * 12 / 14);
+  color: var(--color-secondary);
+  margin-top: 3px;
+  line-height: 1.55;
+}
+
+.highlights {
+  list-style: none;
+  margin-top: 5px;
+  padding-left: 0;
+}
+
+.highlights li {
+  font-size: calc(var(--font-base) * 12 / 14);
+  line-height: 1.55;
+  padding-left: 14px;
+  position: relative;
+  margin-bottom: 3px;
+  color: var(--color-secondary);
+}
+
+/* bullet 由 BASE_CSS 统一控制 */

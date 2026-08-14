@@ -1,0 +1,290 @@
+/* ========================================
+   双栏布局 — 简历样式
+   左栏: 联系方式 + 技能 | 右栏: 内容
+   bullet/sidebar 由 BASE_CSS 控制
+   ======================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background: var(--color-background);
+  line-height: var(--spacing-line);
+}
+
+.resume {
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  min-height: 100vh;
+  gap: 0;
+}
+
+/* ── 左栏 ── */
+.sidebar {
+  color: #ffffff;
+  padding: 36px 22px;
+}
+
+.sidebar .name {
+  font-family: var(--font-heading);
+  font-size: calc(var(--font-base) * 22 / 14);
+  font-weight: 700;
+  margin-bottom: 4px;
+  letter-spacing: 1.5px;
+}
+
+.sidebar .title {
+  font-size: calc(var(--font-base) * 13 / 14);
+  opacity: 0.88;
+  margin-bottom: 22px;
+  letter-spacing: 0.5px;
+}
+
+.sidebar .photo {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 20px;
+}
+
+.sidebar .contact-list {
+  list-style: none;
+  margin-bottom: 26px;
+}
+
+.sidebar .contact-list li {
+  font-size: calc(var(--font-base) * 12 / 14);
+  margin-bottom: 9px;
+  word-break: break-all;
+  line-height: 1.5;
+  opacity: 0.92;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.sidebar .contact-list li .contact-icon {
+  flex-shrink: 0;
+  font-size: calc(var(--font-base) * 11 / 14);
+  opacity: 0.7;
+}
+
+.sidebar .section-title {
+  font-family: var(--font-heading);
+  font-size: calc(var(--font-base) * 11 / 14);
+  font-weight: 600;
+  text-transform: var(--title-transform, uppercase);
+  letter-spacing: 2px;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.sidebar .skill-group {
+  margin-bottom: 14px;
+}
+
+.sidebar .skill-group .category {
+  font-size: calc(var(--font-base) * 12 / 14);
+  font-weight: 600;
+  margin-bottom: 6px;
+  opacity: 0.95;
+}
+
+.sidebar .skill-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.sidebar .skill-tag {
+  font-size: calc(var(--font-base) * 11 / 14);
+  padding: 2px 8px;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: var(--border-radius, 10px);
+  line-height: 1.5;
+}
+
+/* ── 右栏 ── */
+.main {
+  padding: 36px 32px;
+}
+
+.main .section {
+  margin-bottom: var(--spacing-section);
+}
+
+.main .section:last-child {
+  margin-bottom: 0;
+}
+
+.main .section-title {
+  font-family: var(--font-heading);
+  font-size: calc(var(--font-base) * 12 / 14);
+  font-weight: 700;
+  text-transform: var(--title-transform, uppercase);
+  letter-spacing: 2px;
+  text-align: var(--title-align, left);
+  color: var(--color-primary);
+  margin-bottom: var(--spacing-item);
+  padding-left: 12px;
+  border-left: 3px solid var(--color-primary);
+}
+
+.main .summary {
+  font-size: calc(var(--font-base) * 13 / 14);
+  color: var(--color-secondary);
+  line-height: 1.75;
+  margin-bottom: var(--spacing-section);
+}
+
+.main .entry {
+  margin-bottom: 14px;
+  break-inside: avoid;
+}
+
+.main .entry:last-child {
+  margin-bottom: 0;
+}
+
+.main .entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 4px;
+}
+
+.main .entry-title {
+  font-family: var(--font-heading);
+  font-size: calc(var(--font-base) * 14 / 14);
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.main .entry-subtitle {
+  font-size: calc(var(--font-base) * 13 / 14);
+  color: var(--color-secondary);
+}
+
+.main .entry-period {
+  font-size: calc(var(--font-base) * 12 / 14);
+  color: var(--color-secondary);
+  white-space: nowrap;
+  letter-spacing: 0.3px;
+}
+
+.main .entry-url {
+  font-size: calc(var(--font-base) * 12 / 14);
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.main .highlights {
+  list-style: none;
+  margin-top: 5px;
+  padding-left: 0;
+}
+
+.main .highlights li {
+  font-size: calc(var(--font-base) * 12 / 14);
+  line-height: 1.55;
+  padding-left: 14px;
+  position: relative;
+  margin-bottom: 3px;
+  color: var(--color-secondary);
+}
+
+/* bullet 由 BASE_CSS 统一控制 */
+
+.main .entry-description {
+  font-size: calc(var(--font-base) * 12 / 14);
+  color: var(--color-secondary);
+  margin-top: 4px;
+  line-height: 1.55;
+}
+
+/* ── 侧栏内的条目（区块跨栏到侧栏时）── */
+/* 深色背景（gradient/solid）下用浅色文字；subtle 淡色背景下覆盖为深色 */
+.sidebar .entry {
+  margin-bottom: 12px;
+  break-inside: avoid;
+}
+
+.sidebar .entry:last-child {
+  margin-bottom: 0;
+}
+
+.sidebar .entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 4px;
+  gap: 8px;
+}
+
+.sidebar .entry-title {
+  font-family: var(--font-heading);
+  font-size: calc(var(--font-base) * 12 / 14);
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.sidebar .entry-subtitle {
+  font-size: calc(var(--font-base) * 11 / 14);
+  opacity: 0.85;
+}
+
+.sidebar .entry-period {
+  font-size: calc(var(--font-base) * 11 / 14);
+  opacity: 0.75;
+  white-space: nowrap;
+}
+
+.sidebar .entry-url {
+  font-size: calc(var(--font-base) * 11 / 14);
+  color: #ffffff;
+  opacity: 0.9;
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.sidebar .entry-description {
+  font-size: calc(var(--font-base) * 11 / 14);
+  line-height: 1.5;
+  margin-top: 3px;
+  opacity: 0.88;
+}
+
+.sidebar .highlights {
+  list-style: none;
+  margin-top: 4px;
+  padding-left: 0;
+}
+
+.sidebar .highlights li {
+  font-size: calc(var(--font-base) * 11 / 14);
+  line-height: 1.5;
+  padding-left: 12px;
+  position: relative;
+  margin-bottom: 3px;
+  opacity: 0.9;
+}
+
+/* subtle 侧栏（淡色背景）下文字用深色 */
+body.sidebar-subtle .sidebar .entry-title,
+body.sidebar-subtle .sidebar .entry-url {
+  color: var(--color-text);
+}
+
+body.sidebar-subtle .sidebar .entry-subtitle,
+body.sidebar-subtle .sidebar .entry-period,
+body.sidebar-subtle .sidebar .entry-description,
+body.sidebar-subtle .sidebar .highlights li {
+  opacity: 0.8;
+}

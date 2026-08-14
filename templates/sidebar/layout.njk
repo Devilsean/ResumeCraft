@@ -1,0 +1,131 @@
+{# 侧边栏布局模板 — 左侧深色窄栏（头像+联系方式+技能），右侧宽栏（内容） #}
+<div class="resume">
+  {# ── 侧边栏 ── #}
+  <aside class="sidebar">
+    {% if resume.basics.photo %}
+    <div class="photo-wrapper">
+      <img class="photo" src="{{ resume.basics.photo }}" alt="{{ resume.basics.name }}">
+    </div>
+    {% endif %}
+
+    <div class="sidebar-name">{{ resume.basics.name | bold }}</div>
+    {% if resume.basics.title %}
+    <div class="sidebar-title">{{ resume.basics.title | bold }}</div>
+    {% endif %}
+
+    {% if resume.basics.contact %}
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">联系方式</div>
+      {% include 'contact.njk' %}
+    </div>
+    {% endif %}
+
+    {# ── 侧栏区块（按 sidebarSections 顺序渲染）── #}
+    {% for s in sidebarSections %}
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">{{ s.label }}</div>
+      {% if s.type == 'skills' %}
+      {% for group in s.items %}
+      <div class="skill-group">
+        <div class="skill-category">{{ group.category }}</div>
+        <div class="skill-items">
+          {% for item in group.items %}
+          <span class="skill-tag">{{ item }}</span>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+      {% elif s.type == 'experience' %}
+      {% for entry in s.items %}{% include 'experience-entry.njk' %}{% endfor %}
+      {% elif s.type == 'education' %}
+      {% for entry in s.items %}{% include 'education-entry.njk' %}{% endfor %}
+      {% elif s.type == 'custom' %}
+      {% for entry in s.items %}
+      <div class="entry">
+        <div class="entry-header">
+          {% if entry.name %}
+          <span class="entry-title">{{ entry.name | bold }}</span>
+          {% endif %}
+          {% if entry.period or entry.year %}
+          <span class="entry-period">{{ entry.period or entry.year }}</span>
+          {% endif %}
+        </div>
+        {% if entry.description %}
+        <div class="entry-description">{{ entry.description | bold }}</div>
+        {% endif %}
+        {% if entry.url %}
+        <a class="entry-url" href="{{ entry.url }}">{{ entry.url }}</a>
+        {% endif %}
+        {% if entry.highlights and entry.highlights | length > 0 %}
+        <ul class="highlights">
+          {% for item in entry.highlights %}
+          <li>{{ item | bold }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+      {% endfor %}
+      {% endif %}
+    </div>
+    {% endfor %}
+  </aside>
+
+  {# ── 主内容区 ── #}
+  <main class="main">
+    {% if resume.basics.summary %}
+    <div class="section">
+      <h2 class="section-title">个人简介</h2>
+      <div class="summary">{{ resume.basics.summary | bold }}</div>
+    </div>
+    {% endif %}
+
+    {# ── 主栏区块（按 mainSections 顺序渲染）── #}
+    {% for s in mainSections %}
+    <div class="section">
+      <h2 class="section-title">{{ s.label }}</h2>
+      {% if s.type == 'experience' %}
+      {% for entry in s.items %}{% include 'experience-entry.njk' %}{% endfor %}
+      {% elif s.type == 'education' %}
+      {% for entry in s.items %}{% include 'education-entry.njk' %}{% endfor %}
+      {% elif s.type == 'skills' %}
+      {% for group in s.items %}
+      <div class="skill-group">
+        <div class="skill-category">{{ group.category }}</div>
+        <div class="skill-items">
+          {% for item in group.items %}
+          <span class="skill-tag">{{ item }}</span>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+      {% elif s.type == 'custom' %}
+      {% for entry in s.items %}
+      <div class="entry">
+        <div class="entry-header">
+          {% if entry.name %}
+          <span class="entry-title">{{ entry.name | bold }}</span>
+          {% endif %}
+          {% if entry.period or entry.year %}
+          <span class="entry-period">{{ entry.period or entry.year }}</span>
+          {% endif %}
+        </div>
+        {% if entry.description %}
+        <div class="entry-description">{{ entry.description | bold }}</div>
+        {% endif %}
+        {% if entry.url %}
+        <a class="entry-url" href="{{ entry.url }}">{{ entry.url }}</a>
+        {% endif %}
+        {% if entry.highlights and entry.highlights | length > 0 %}
+        <ul class="highlights">
+          {% for item in entry.highlights %}
+          <li>{{ item | bold }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+      {% endfor %}
+      {% endif %}
+    </div>
+    {% endfor %}
+  </main>
+</div>

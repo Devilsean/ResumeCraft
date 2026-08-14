@@ -1,0 +1,258 @@
+/* ========================================
+   侧边栏布局 — 左侧窄深色栏 + 右侧宽内容区（精细化版）
+   ======================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background: var(--color-background);
+  line-height: var(--spacing-line);
+}
+
+.resume {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  min-height: 100vh;
+}
+
+/* ── 侧边栏 ── */
+.sidebar {
+  color: #ffffff;
+  padding: 34px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.photo-wrapper {
+  margin-bottom: 16px;
+}
+
+.photo {
+  width: 84px;
+  height: 84px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: none;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.22), 0 0 0 6px rgba(255, 255, 255, 0.08);
+}
+
+.sidebar-name {
+  font-family: var(--font-heading);
+  font-size: calc(var(--font-base) * 18 / 14);
+  font-weight: 700;
+  margin-bottom: 4px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.sidebar-title {
+  font-size: calc(var(--font-base) * 12 / 14);
+  opacity: 0.85;
+  margin-bottom: 20px;
+  letter-spacing: 0.5px;
+}
+
+.sidebar-section {
+  width: 100%;
+  margin-bottom: 18px;
+  text-align: left;
+}
+
+.sidebar-section-title {
+  font-family: var(--font-heading);
+  font-size: calc(var(--font-base) * 10 / 14);
+  font-weight: 600;
+  text-transform: var(--title-transform, uppercase);
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  opacity: 0.85;
+}
+
+.contact-list {
+  list-style: none;
+}
+
+.contact-list li {
+  font-size: calc(var(--font-base) * 11 / 14);
+  margin-bottom: 7px;
+  word-break: break-all;
+  opacity: 0.9;
+  line-height: 1.5;
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.contact-list li .contact-icon {
+  flex-shrink: 0;
+  font-size: calc(var(--font-base) * 10 / 14);
+  opacity: 0.6;
+}
+
+.skill-group {
+  margin-bottom: 12px;
+}
+
+.skill-category {
+  font-size: calc(var(--font-base) * 11 / 14);
+  font-weight: 600;
+  margin-bottom: 5px;
+  opacity: 0.95;
+}
+
+.skill-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.skill-tag {
+  font-size: calc(var(--font-base) * 10 / 14);
+  padding: 2px 7px;
+  background: rgba(255, 255, 255, 0.13);
+  border-radius: 9px;
+  line-height: 1.5;
+}
+
+/* ── 主内容区 ── */
+.main {
+  padding: 34px 34px;
+}
+
+.section {
+  margin-bottom: var(--spacing-section);
+}
+
+.section:last-child {
+  margin-bottom: 0;
+}
+
+.section-title {
+  font-family: var(--font-heading);
+  font-size: calc(var(--font-base) * 12 / 14);
+  font-weight: 700;
+  text-transform: var(--title-transform, uppercase);
+  letter-spacing: 2px;
+  text-align: var(--title-align, left);
+  color: var(--color-primary);
+  margin-bottom: var(--spacing-item);
+  padding-left: 12px;
+  border-left: 3px solid var(--color-primary);
+}
+
+.summary {
+  font-size: calc(var(--font-base) * 13 / 14);
+  color: var(--color-secondary);
+  line-height: 1.75;
+}
+
+.entry {
+  margin-bottom: 14px;
+  break-inside: avoid;
+}
+
+.entry:last-child {
+  margin-bottom: 0;
+}
+
+.entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 4px;
+}
+
+.entry-title {
+  font-family: var(--font-heading);
+  font-size: calc(var(--font-base) * 14 / 14);
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.entry-subtitle {
+  font-size: calc(var(--font-base) * 13 / 14);
+  color: var(--color-secondary);
+}
+
+.entry-period {
+  font-size: calc(var(--font-base) * 12 / 14);
+  color: var(--color-secondary);
+  white-space: nowrap;
+  letter-spacing: 0.3px;
+}
+
+.entry-url {
+  font-size: calc(var(--font-base) * 12 / 14);
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.highlights {
+  list-style: none;
+  margin-top: 5px;
+  padding-left: 0;
+}
+
+.highlights li {
+  font-size: calc(var(--font-base) * 12 / 14);
+  line-height: 1.55;
+  padding-left: 14px;
+  position: relative;
+  margin-bottom: 3px;
+  color: var(--color-secondary);
+}
+
+/* bullet 由 BASE_CSS 统一控制 */
+
+.entry-description {
+  font-size: calc(var(--font-base) * 12 / 14);
+  color: var(--color-secondary);
+  margin-top: 4px;
+  line-height: 1.55;
+}
+
+/* ── 侧栏内的条目（区块跨栏到侧栏时）── */
+/* 深色背景（gradient/solid）下用浅色文字；subtle 淡色背景下沿用全局深色样式 */
+.sidebar .entry-title {
+  color: #ffffff;
+}
+
+.sidebar .entry-subtitle,
+.sidebar .entry-period,
+.sidebar .entry-description,
+.sidebar .highlights li {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.sidebar .entry-url {
+  color: #ffffff;
+  opacity: 0.9;
+}
+
+.sidebar .highlights li {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* subtle 侧栏（淡色背景）下文字恢复深色 */
+body.sidebar-subtle .sidebar .entry-title {
+  color: var(--color-text);
+}
+
+body.sidebar-subtle .sidebar .entry-subtitle,
+body.sidebar-subtle .sidebar .entry-period,
+body.sidebar-subtle .sidebar .entry-description,
+body.sidebar-subtle .sidebar .entry-url,
+body.sidebar-subtle .sidebar .highlights li {
+  color: var(--color-secondary);
+  opacity: 0.85;
+}

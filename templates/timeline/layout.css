@@ -1,0 +1,259 @@
+/* ========================================
+   时间轴布局 — 竖线+节点的经历展示
+   顶部: 信息栏 + 技能
+   主体: 时间轴形式的经历/教育
+   ======================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background: var(--color-background);
+  line-height: var(--spacing-line);
+}
+
+.resume {
+  max-width: 800px;
+  margin: 0 auto;
+  min-height: 100vh;
+}
+
+/* ── 顶部信息栏 ── */
+.header {
+  padding: 32px 36px 24px;
+  border-bottom: 3px solid var(--color-primary);
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 14px;
+}
+
+.photo {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 25%, transparent),
+              0 0 0 6px color-mix(in srgb, var(--color-primary) 10%, transparent);
+}
+
+.header-text {
+  flex: 1;
+}
+
+.name {
+  font-family: var(--font-heading);
+  font-size: calc(var(--font-base) * 26 / 14);
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 3px;
+}
+
+.title {
+  font-size: calc(var(--font-base) * 14 / 14);
+  color: var(--color-primary);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.contact-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0;
+  font-size: calc(var(--font-base) * 12 / 14);
+  color: var(--color-secondary);
+}
+
+.contact-list li {
+  padding: 0 10px;
+  border-right: 1px solid #d1d5db;
+  line-height: 1.6;
+}
+
+.contact-list li:last-child {
+  border-right: none;
+}
+
+.contact-list li .contact-icon {
+  opacity: 0.5;
+  margin-right: 4px;
+  font-size: calc(var(--font-base) * 10 / 14);
+}
+
+/* ── 技能栏 ── */
+.skills-bar {
+  padding: 14px 36px;
+  background: var(--color-accent);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-primary) 12%, transparent);
+}
+
+.skills-bar .section-label {
+  font-family: var(--font-heading);
+  font-size: calc(var(--font-base) * 10 / 14);
+  font-weight: 600;
+  text-transform: var(--title-transform, uppercase);
+  letter-spacing: 2px;
+  color: var(--color-primary);
+  margin-bottom: 10px;
+}
+
+.skills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.skill-tag {
+  font-size: calc(var(--font-base) * 11 / 14);
+  padding: 3px 10px;
+  background: #fff;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 20%, transparent);
+  border-radius: 12px;
+  color: var(--color-text);
+}
+
+/* ── 主体内容 ── */
+.content {
+  padding: 28px 36px;
+}
+
+.section {
+  margin-bottom: var(--spacing-section);
+}
+
+.section:last-child {
+  margin-bottom: 0;
+}
+
+.section-title {
+  font-family: var(--font-heading);
+  font-size: calc(var(--font-base) * 12 / 14);
+  font-weight: 700;
+  text-transform: var(--title-transform, uppercase);
+  letter-spacing: 2px;
+  text-align: var(--title-align, left);
+  color: var(--color-primary);
+  margin-bottom: var(--spacing-item);
+  padding-left: 12px;
+  border-left: 3px solid var(--color-primary);
+}
+
+.summary {
+  font-size: calc(var(--font-base) * 13 / 14);
+  color: var(--color-secondary);
+  line-height: 1.75;
+  margin-bottom: var(--spacing-section);
+  padding: 0 0 0 12px;
+  border-left: 3px solid transparent;
+}
+
+/* ── 时间轴 ── */
+.timeline {
+  position: relative;
+  padding-left: 24px;
+}
+
+/* 竖线 */
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: color-mix(in srgb, var(--color-primary) 25%, transparent);
+  border-radius: 1px;
+}
+
+.timeline-entry {
+  position: relative;
+  margin-bottom: var(--spacing-item);
+  break-inside: avoid;
+}
+
+.timeline-entry:last-child {
+  margin-bottom: 0;
+}
+
+/* 节点圆点 */
+.timeline-entry::before {
+  content: '';
+  position: absolute;
+  left: -24px;
+  top: 6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-background);
+  border: 2px solid var(--color-primary);
+  z-index: 1;
+}
+
+/* 当前条目的实心节点 */
+.timeline-entry:first-child::before {
+  background: var(--color-primary);
+}
+
+.timeline-period {
+  font-size: calc(var(--font-base) * 11 / 14);
+  color: var(--color-primary);
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  margin-bottom: 4px;
+}
+
+.timeline-title {
+  font-family: var(--font-heading);
+  font-size: calc(var(--font-base) * 14 / 14);
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  margin-bottom: 2px;
+}
+
+.timeline-subtitle {
+  font-size: calc(var(--font-base) * 13 / 14);
+  color: var(--color-secondary);
+  margin-bottom: 4px;
+}
+
+.timeline-url {
+  font-size: calc(var(--font-base) * 12 / 14);
+  color: var(--color-primary);
+  text-decoration: none;
+  display: inline-block;
+  margin-bottom: 4px;
+}
+
+.timeline-highlights {
+  list-style: none;
+  margin-top: 5px;
+  padding-left: 0;
+}
+
+.timeline-highlights li {
+  font-size: calc(var(--font-base) * 12 / 14);
+  line-height: 1.55;
+  padding-left: 14px;
+  position: relative;
+  margin-bottom: 3px;
+  color: var(--color-secondary);
+}
+
+/* bullet 由 BASE_CSS 统一控制 */
+
+.timeline-description {
+  font-size: calc(var(--font-base) * 12 / 14);
+  color: var(--color-secondary);
+  margin-top: 4px;
+  line-height: 1.55;
+}

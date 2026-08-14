@@ -1,0 +1,14 @@
+{# 教育条目（标准 .entry 结构） — 复用：two-column/sidebar/single-column/minimal/banner/skillbar/card #}
+<div class="entry">
+  <div class="entry-header">
+    <div>
+      <span class="entry-title">{{ entry.school | bold }}</span>
+      {% if entry.degree %}
+      <span class="entry-subtitle"> · {{ entry.degree }}</span>
+      {% endif %}
+    </div>
+    {% if entry.period %}
+    <span class="entry-period">{{ entry.period }}</span>
+    {% endif %}
+  </div>
+</div>

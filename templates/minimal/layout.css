@@ -1,0 +1,203 @@
+/* ========================================
+   极简留白布局 — 无色块，全靠字号对比和留白
+   像 Apple 简历：少即是多
+   ======================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background: var(--color-background);
+  line-height: var(--spacing-line);
+}
+
+.resume {
+  max-width: 680px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding: 48px 40px;
+}
+
+/* ── 头部 ── */
+.header {
+  margin-bottom: 28px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.name {
+  font-family: var(--font-heading);
+  font-size: calc(var(--font-base) * 28 / 14);
+  font-weight: 300;
+  letter-spacing: 4px;
+  margin-bottom: 8px;
+  color: var(--color-text);
+}
+
+.title {
+  font-size: calc(var(--font-base) * 13 / 14);
+  color: var(--color-secondary);
+  letter-spacing: 1px;
+  margin-bottom: 14px;
+}
+
+.contact-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  font-size: calc(var(--font-base) * 11 / 14);
+  color: var(--color-secondary);
+}
+
+.contact-list li {
+  padding: 0 10px;
+  border-right: 1px solid #d1d5db;
+  line-height: 1.6;
+}
+
+.contact-list li:first-child {
+  padding-left: 0;
+}
+
+.contact-list li:last-child {
+  border-right: none;
+}
+
+.contact-list li .contact-icon {
+  opacity: 0.4;
+  margin-right: 3px;
+  font-size: calc(var(--font-base) * 10 / 14);
+}
+
+/* ── 概括 ── */
+.summary {
+  font-size: calc(var(--font-base) * 14 / 14);
+  color: var(--color-secondary);
+  line-height: 1.8;
+  margin-bottom: 28px;
+}
+
+/* ── 区块 ── */
+.section {
+  margin-bottom: var(--spacing-section);
+}
+
+.section:last-child {
+  margin-bottom: 0;
+}
+
+.section-title {
+  font-family: var(--font-heading);
+  font-size: calc(var(--font-base) * 10 / 14);
+  font-weight: 700;
+  text-transform: var(--title-transform, uppercase);
+  text-align: var(--title-align, left);
+  letter-spacing: 3px;
+  color: var(--color-primary);
+  margin-bottom: var(--spacing-item);
+}
+
+/* ── 技能 ── */
+.skills-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0;
+  font-size: calc(var(--font-base) * 13 / 14);
+  color: var(--color-secondary);
+}
+
+.skill-group {
+  padding: 0 14px;
+  border-right: 1px solid #e5e7eb;
+  line-height: 1.8;
+}
+
+.skill-group:first-child {
+  padding-left: 0;
+}
+
+.skill-group:last-child {
+  border-right: none;
+}
+
+.skill-category {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* ── 条目 ── */
+.entry {
+  margin-bottom: var(--spacing-item);
+  break-inside: avoid;
+}
+
+.entry:last-child {
+  margin-bottom: 0;
+}
+
+.entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 2px;
+}
+
+.entry-title {
+  font-family: var(--font-heading);
+  font-size: calc(var(--font-base) * 14 / 14);
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.entry-subtitle {
+  font-size: calc(var(--font-base) * 13 / 14);
+  color: var(--color-secondary);
+}
+
+.entry-period {
+  font-size: calc(var(--font-base) * 11 / 14);
+  color: var(--color-secondary);
+  white-space: nowrap;
+  letter-spacing: 0.5px;
+}
+
+.entry-url {
+  font-size: calc(var(--font-base) * 11 / 14);
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.highlights {
+  list-style: none;
+  margin-top: 4px;
+  padding-left: 0;
+}
+
+.highlights li {
+  font-size: calc(var(--font-base) * 12 / 14);
+  line-height: 1.6;
+  padding-left: 14px;
+  position: relative;
+  margin-bottom: 2px;
+  color: var(--color-secondary);
+}
+
+/* bullet 由 BASE_CSS 统一控制（minimal 主题默认用 dash 风格） */
+
+.entry-description {
+  font-size: calc(var(--font-base) * 12 / 14);
+  color: var(--color-secondary);
+  margin-top: 3px;
+  line-height: 1.6;
+}
+
+/* ── 照片（极简模式不显示） ── */
+.photo {
+  display: none;
+}

@@ -1,0 +1,72 @@
+{# 顶部横幅布局 — LinkedIn 风格，头像居中突出，名字大号字 #}
+<div class="resume">
+  {# ── 顶部大横幅 ── #}
+  <header class="banner">
+    {% if resume.basics.photo %}
+    <div class="photo-wrapper">
+      <img class="photo" src="{{ resume.basics.photo }}" alt="{{ resume.basics.name }}">
+    </div>
+    {% endif %}
+    <h1 class="banner-name">{{ resume.basics.name | bold }}</h1>
+    {% if resume.basics.title %}
+    <div class="banner-title">{{ resume.basics.title | bold }}</div>
+    {% endif %}
+    {% if resume.basics.contact %}
+    {% include 'contact.njk' %}
+    {% endif %}
+  </header>
+
+  {# ── 主体内容 ── #}
+  <main class="content">
+    {% if resume.basics.summary %}
+    <div class="section">
+      <h2 class="section-title">个人简介</h2>
+      <div class="summary">{{ resume.basics.summary | bold }}</div>
+    </div>
+    {% endif %}
+
+    {# ── 内容区块（按 mainSections 顺序渲染）── #}
+    {% for s in mainSections %}
+    <div class="section">
+      <h2 class="section-title">{{ s.label }}</h2>
+      {% if s.type == 'experience' %}
+      {% for entry in s.items %}{% include 'experience-entry.njk' %}{% endfor %}
+      {% elif s.type == 'education' %}
+      {% for entry in s.items %}{% include 'education-entry.njk' %}{% endfor %}
+      {% elif s.type == 'skills' %}
+      <div class="skills-grid">
+        {% for group in s.items %}
+        <span class="skill-category">{{ group.category }}</span>
+        {% for item in group.items %}
+        <span class="skill-tag">{{ item }}</span>
+        {% endfor %}
+        {% endfor %}
+      </div>
+      {% elif s.type == 'custom' %}
+      {% for entry in s.items %}
+      <div class="entry">
+        <div class="entry-header">
+          {% if entry.name %}
+          <span class="entry-title">{{ entry.name | bold }}</span>
+          {% endif %}
+          {% if entry.period or entry.year %}
+          <span class="entry-period">{{ entry.period or entry.year }}</span>
+          {% endif %}
+        </div>
+        {% if entry.description %}
+        <div class="entry-description">{{ entry.description | bold }}</div>
+        {% endif %}
+        {% if entry.highlights and entry.highlights | length > 0 %}
+        <ul class="highlights">
+          {% for item in entry.highlights %}
+          <li>{{ item | bold }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+      {% endfor %}
+      {% endif %}
+    </div>
+    {% endfor %}
+  </main>
+</div>

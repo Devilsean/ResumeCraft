@@ -1,0 +1,26 @@
+{
+  "name": "日落",
+  "colors": {
+    "primary": "#DC2626",
+    "text": "#1C1917",
+    "secondary": "#57534E",
+    "background": "#FFFBF7",
+    "accent": "#FEF2F2"
+  },
+  "fonts": {
+    "heading": "'Noto Serif SC', 'SimSun', serif",
+    "body": "'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+  },
+  "spacing": {
+    "section": "26px",
+    "item": "15px",
+    "line": "1.7"
+  },
+  "style": {
+    "bulletStyle": "circle",
+    "titleAlign": "center",
+    "titleTransform": "uppercase",
+    "borderRadius": "small",
+    "sidebarStyle": "solid"
+  }
+}

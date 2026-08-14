@@ -1,0 +1,18 @@
+{# 联系方式字段遍历 — 复用：全部 8 个布局
+   contactInline 由 renderer 按 layout 传入（card/banner=true 用内联 span，其余用 ul.contact-list）
+   仅渲染 {icon} {value}，不显示 label（保持当前视觉）#}
+{% if contactFields and contactFields | length > 0 %}
+{% if contactInline %}
+<div class="banner-contacts">
+  {% for f in contactFields %}
+  <span><span class="contact-icon">{{ f.icon }}</span> {{ f.value }}</span>
+  {% endfor %}
+</div>
+{% else %}
+<ul class="contact-list">
+  {% for f in contactFields %}
+  <li><span class="contact-icon">{{ f.icon }}</span> {{ f.value }}</li>
+  {% endfor %}
+</ul>
+{% endif %}
+{% endif %}

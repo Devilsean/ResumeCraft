@@ -1,0 +1,26 @@
+{
+  "name": "专业",
+  "colors": {
+    "primary": "#2563EB",
+    "text": "#1F2937",
+    "secondary": "#6B7280",
+    "background": "#FFFFFF",
+    "accent": "#EFF6FF"
+  },
+  "fonts": {
+    "heading": "'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif",
+    "body": "'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+  },
+  "spacing": {
+    "section": "24px",
+    "item": "16px",
+    "line": "1.6"
+  },
+  "style": {
+    "bulletStyle": "circle",
+    "titleAlign": "left",
+    "titleTransform": "uppercase",
+    "borderRadius": "small",
+    "sidebarStyle": "gradient"
+  }
+}

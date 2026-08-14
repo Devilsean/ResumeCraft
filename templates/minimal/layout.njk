@@ -1,0 +1,59 @@
+{# 极简留白布局 — 无色块，全靠字号对比和留白，Apple 风格 #}
+<div class="resume">
+  {# ── 头部 ── #}
+  <header class="header">
+    <h1 class="name">{{ resume.basics.name | bold }}</h1>
+    {% if resume.basics.title %}
+    <div class="title">{{ resume.basics.title | bold }}</div>
+    {% endif %}
+    {% if resume.basics.contact %}
+    {% include 'contact.njk' %}
+    {% endif %}
+  </header>
+
+  {% if resume.basics.summary %}
+  <div class="summary">{{ resume.basics.summary | bold }}</div>
+  {% endif %}
+
+  {# ── 内容区块（按 mainSections 顺序渲染）── #}
+  {% for s in mainSections %}
+  <div class="section">
+    <h2 class="section-title">{{ s.label }}</h2>
+    {% if s.type == 'experience' %}
+    {% for entry in s.items %}{% include 'experience-entry.njk' %}{% endfor %}
+    {% elif s.type == 'education' %}
+    {% for entry in s.items %}{% include 'education-entry.njk' %}{% endfor %}
+    {% elif s.type == 'skills' %}
+    <div class="skills-grid">
+      {% for group in s.items %}
+      <div class="skill-group">
+        <span class="skill-category">{{ group.category }}</span>：{{ group.items | join('、') }}
+      </div>
+      {% endfor %}
+    </div>
+    {% elif s.type == 'custom' %}
+    {% for entry in s.items %}
+    <div class="entry">
+      <div class="entry-header">
+        {% if entry.name %}
+        <span class="entry-title">{{ entry.name | bold }}</span>
+        {% endif %}
+        {% if entry.period or entry.year %}
+        <span class="entry-period">{{ entry.period or entry.year }}</span>
+        {% endif %}
+      </div>
+      {% if entry.description %}
+      <div class="entry-description">{{ entry.description | bold }}</div>
+      {% endif %}
+      {% if entry.highlights and entry.highlights | length > 0 %}
+      <ul class="highlights">
+        {% for item in entry.highlights %}
+        <li>{{ item | bold }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+    {% endfor %}
+    {% endif %}
+  </div>
+  {% endfor %}

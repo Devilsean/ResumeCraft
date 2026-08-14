@@ -1,0 +1,84 @@
+# Resumecraft 示例简历
+# 这是一份完整的 YAML 简历示例，展示所有支持的字段
+
+basics:
+  name: 张三
+  title: 高级前端工程师
+  # photo: photo.jpg    # 可选，填写相对路径
+  contact:
+    email: zhangsan@example.com
+    phone: 138-0000-0000
+    github: zhangsan
+    website: https://zhangsan.dev
+    linkedin: linkedin.com/in/zhangsan
+    location: 北京
+  summary: |
+    5年前端开发经验，专注 React 生态与工程化实践。
+    主导过多个大型项目重构，擅长性能优化与组件库建设。
+    开源贡献者，技术博客月阅读量 5 万+。
+
+experience:
+  - company: ABC科技
+    position: 高级前端工程师
+    period: 2022.03 - 至今
+    url: https://abc.com
+    description: 负责核心系统架构与组件库建设
+    # 产出分组：一个公司下多个项目，各自分组展示（不写 groups 时回退平铺 highlights）
+    groups:
+      - name: 核心交易系统重构
+        highlights:
+          - 首屏加载时间从 3.2s 降至 0.8s，性能提升 75%
+          - 带领 5 人团队完成核心模块
+      - name: 企业级组件库
+        highlights:
+          - 覆盖 80% 业务场景，研发效率提升 40%
+          - 支持 Tree Shaking，gzip 后仅 8KB
+
+  - company: XYZ互联网
+    position: 前端工程师
+    period: 2019.07 - 2022.02
+    highlights:
+      - 独立负责后台管理系统开发，服务内部 500+ 用户日常使用
+      - 实现可视化拖拽建站平台，运营页面搭建效率提升 60%
+      - 封装通用 SDK，接入方从 3 天缩短至 2 小时
+
+education:
+  - school: 某大学
+    degree: 计算机科学与技术 学士
+    period: 2015 - 2019
+
+skills:
+  - category: 前端
+    items: [React, TypeScript, Vue 3, Next.js, Webpack, Vite]
+  - category: 后端
+    items: [Node.js, Express, Python]
+  - category: 工具
+    items: [Git, Docker, CI/CD, Figma]
+
+# 以下是自定义区块 — 字段名和内容完全自由定义
+projects:
+  - name: React Light Kit
+    description: 轻量级 React 组件库，专注表单与数据展示场景
+    url: https://github.com/zhangsan/react-light-kit
+    highlights:
+      - GitHub 1.2k Stars，npm 周下载量 3000+
+      - 支持 Tree Shaking，gzip 后仅 8KB
+
+  - name: CLI Markdown 工具
+    description: 命令行 Markdown 转 PDF/HTML 工具
+    url: https://github.com/zhangsan/md2pdf
+
+certifications:
+  - name: AWS Solutions Architect - Associate
+    year: 2023
+
+# ── 区块管理（可选）──
+# 不写 meta 时，各布局使用默认顺序/栏位（如双栏布局技能默认在侧栏）。
+# 在编辑器「区块管理」面板自定义顺序/名称/显隐/跨栏后，meta 会自动生成并全局生效。
+# meta:
+#   sections:
+#     - { key: experience, label: 工作经历, type: experience, visible: true, column: main }
+#     - { key: education,  label: 教育背景, type: education,  visible: true, column: main }
+#     - { key: skills,     label: 技能,     type: skills,     visible: true, column: sidebar }
+#     - { key: projects,   label: 项目经历, type: custom,     visible: true, column: main }
+#     - { key: certifications, label: 证书资质, type: custom,  visible: true, column: main }

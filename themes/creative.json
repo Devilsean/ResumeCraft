@@ -1,0 +1,26 @@
+{
+  "name": "创意",
+  "colors": {
+    "primary": "#7C3AED",
+    "text": "#1F2937",
+    "secondary": "#6B7280",
+    "background": "#FEFEFE",
+    "accent": "#F5F3FF"
+  },
+  "fonts": {
+    "heading": "'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif",
+    "body": "'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+  },
+  "spacing": {
+    "section": "26px",
+    "item": "14px",
+    "line": "1.65"
+  },
+  "style": {
+    "bulletStyle": "dash",
+    "titleAlign": "left",
+    "titleTransform": "none",
+    "borderRadius": "large",
+    "sidebarStyle": "solid"
+  }
+}
