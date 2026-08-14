@@ -167,11 +167,15 @@ ResumeCraft 从设计上采用 Local First 的思路。
 
 ## 快速开始
 
-```bash
-git clone https://github.com/yourname/resumecraft.git
-cd resumecraft
-
+```
+bash
+# 安装依赖
 npm install
+
+# 构建 CLI
+npm run build:cli
+
+# 启动开发服务器
 npm run dev
 ```
 
