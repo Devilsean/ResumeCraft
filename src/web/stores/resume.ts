@@ -187,6 +187,7 @@ export const useResumeStore = defineStore('resume', () => {
   const previewHTML = ref('');
   const isLoading = ref(false);
   const isSaving = ref(false);
+  const renderError = ref('');
   const pageCount = ref(1);
 
   // ── 多简历文档管理 ──
@@ -1064,6 +1065,7 @@ export const useResumeStore = defineStore('resume', () => {
   /** 请求后端渲染预览 */
   async function fetchPreview() {
     isLoading.value = true;
+    renderError.value = '';
     try {
       const res = await fetch('/api/render', {
         method: 'POST',
@@ -1081,9 +1083,15 @@ export const useResumeStore = defineStore('resume', () => {
       });
       if (res.ok) {
         previewHTML.value = await res.text();
+        renderError.value = '';
+      } else {
+        renderError.value = '渲染失败，请稍后重试';
+        previewHTML.value = '';
       }
     } catch (err) {
       console.error('渲染失败:', err);
+      renderError.value = '渲染服务暂不可用，请重启应用';
+      previewHTML.value = '';
     } finally {
       isLoading.value = false;
     }
@@ -1159,7 +1167,7 @@ export const useResumeStore = defineStore('resume', () => {
     layout, theme, primaryColor, fontSize,
     spacingLine, spacingSection, spacingItem,
     availableLayouts, availableThemes,
-    previewHTML, isLoading, isSaving, pageCount,
+    previewHTML, isLoading, isSaving, renderError, pageCount,
     // 多简历管理
     resumes, currentId, currentResume, resumeList, saveStatus,
     createResume, switchResume, duplicateResume, renameResume, deleteResume,

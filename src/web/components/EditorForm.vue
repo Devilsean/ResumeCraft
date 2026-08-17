@@ -34,7 +34,7 @@
 
     <!-- 基本信息 -->
     <section class="form-section">
-      <h3 class="section-header">基本信息</h3>
+      <h3 class="section-header section-header-static">基本信息</h3>
       <div class="form-row">
         <label>姓名</label>
         <input v-model="store.basics.name" placeholder="张三" @input="onChange" />
@@ -74,27 +74,35 @@
 
     <!-- 联系方式（字段可自由增删/改名/排序） -->
     <section class="form-section">
-      <h3 class="section-header">联系方式
-        <button class="btn-add" @click="showAddContactField = true">+ 添加字段</button>
+      <h3 class="section-header" @click="toggleSection('contact')">
+        <span class="section-title">联系方式</span>
+        <span class="section-indicator" :class="{ expanded: !collapsedSections.contact }">
+          <template v-if="store.contactFields.length > 0 && collapsedSections.contact">{{ store.contactFields.length }} 个字段</template>
+          <template v-else-if="collapsedSections.contact">+</template>
+          <template v-else>›</template>
+        </span>
       </h3>
-      <div v-for="(f, i) in store.contactFields" :key="f.key" class="contact-row">
-        <label class="contact-visible" :title="f.visible ? '显示' : '隐藏'">
-          <input type="checkbox" :checked="f.visible"
-                 @change="store.toggleContactFieldVisible(i); onChange()" />
-          <span>{{ f.visible ? '●' : '○' }}</span>
-        </label>
-        <input class="inline-edit contact-label" :value="f.label"
-               @input="store.setContactFieldLabel(i, ($event.target as HTMLInputElement).value); onChange()"
-               placeholder="字段名" />
-        <input class="contact-icon-input" :value="f.icon" size="2" maxlength="2"
-               @input="store.setContactFieldIcon(i, ($event.target as HTMLInputElement).value); onChange()"
-               title="图标（可空）" placeholder="·" />
-        <input v-model="store.basics.contact![f.key]" class="contact-value"
-               placeholder="值" @input="onChange" />
-        <div class="entry-actions">
-          <button @click="store.moveContactFieldUp(i); onChange()" :disabled="i === 0" title="上移">▲</button>
-          <button @click="store.moveContactFieldDown(i); onChange()" :disabled="i === store.contactFields.length - 1" title="下移">▼</button>
-          <button @click="store.removeContactField(i); onChange()" class="btn-danger" title="删除">✕</button>
+      <div v-if="!collapsedSections.contact">
+        <button v-if="store.contactFields.length === 0" class="btn-add-full" @click="showAddContactField = true">+ 添加联系方式</button>
+        <div v-for="(f, i) in store.contactFields" :key="f.key" class="contact-row">
+          <label class="contact-visible" :title="f.visible ? '显示' : '隐藏'">
+            <input type="checkbox" :checked="f.visible"
+                   @change="store.toggleContactFieldVisible(i); onChange()" />
+            <span>{{ f.visible ? '●' : '○' }}</span>
+          </label>
+          <input class="inline-edit contact-label" :value="f.label"
+                 @input="store.setContactFieldLabel(i, ($event.target as HTMLInputElement).value); onChange()"
+                 placeholder="字段名" />
+          <input class="contact-icon-input" :value="f.icon" size="2" maxlength="2"
+                 @input="store.setContactFieldIcon(i, ($event.target as HTMLInputElement).value); onChange()"
+                 title="图标（可空）" placeholder="·" />
+          <input v-model="store.basics.contact![f.key]" class="contact-value"
+                 placeholder="值" @input="onChange" />
+          <div class="entry-actions">
+            <button @click="store.moveContactFieldUp(i); onChange()" :disabled="i === 0" title="上移">▲</button>
+            <button @click="store.moveContactFieldDown(i); onChange()" :disabled="i === store.contactFields.length - 1" title="下移">▼</button>
+            <button @click="store.removeContactField(i); onChange()" class="btn-danger" title="删除">✕</button>
+          </div>
         </div>
       </div>
       <button v-if="store.contactDirty" class="btn-reset" @click="store.resetContact(); onChange()">↺ 重置为默认</button>
@@ -115,11 +123,16 @@
 
     <!-- 工作经历 -->
     <section class="form-section">
-      <h3 class="section-header">
-        工作经历
-        <button class="btn-add" @click="store.addExperience(); onChange()">+ 添加</button>
+      <h3 class="section-header" @click="toggleSection('experience')">
+        <span class="section-title">工作经历</span>
+        <span class="section-indicator" :class="{ expanded: !collapsedSections.experience }">
+          <template v-if="store.experience.length > 0 && collapsedSections.experience">{{ store.experience.length }} 条经历</template>
+          <template v-else-if="collapsedSections.experience">+</template>
+          <template v-else>›</template>
+        </span>
       </h3>
-      <div v-for="(entry, i) in store.experience" :key="i" class="entry-card">
+      <div v-if="!collapsedSections.experience">
+        <div v-for="(entry, i) in store.experience" :key="i" class="entry-card">
         <div class="entry-card-header">
           <span class="entry-index">{{ i + 1 }}</span>
           <div class="entry-actions">
@@ -186,61 +199,80 @@
           </div>
           <button class="btn-add-sm" @click="store.addExperienceGroup(i); onChange()">+ 添加产出分组</button>
         </div>
+        <button v-if="store.experience.length === 0" class="btn-add-full" @click="store.addExperience(); onChange()">+ 添加工作经历</button>
+        <button v-else class="btn-add-inline" @click="store.addExperience(); onChange()">+ 添加工作经历</button>
+        </div>
       </div>
     </section>
 
     <!-- 教育背景 -->
     <section class="form-section">
-      <h3 class="section-header">
-        教育背景
-        <button class="btn-add" @click="store.addEducation(); onChange()">+ 添加</button>
+      <h3 class="section-header" @click="toggleSection('education')">
+        <span class="section-title">教育背景</span>
+        <span class="section-indicator" :class="{ expanded: !collapsedSections.education }">
+          <template v-if="store.education.length > 0 && collapsedSections.education">{{ store.education.length }} 条记录</template>
+          <template v-else-if="collapsedSections.education">+</template>
+          <template v-else>›</template>
+        </span>
       </h3>
-      <div v-for="(entry, i) in store.education" :key="i" class="entry-card">
-        <div class="entry-card-header">
-          <span class="entry-index">{{ i + 1 }}</span>
-          <button @click="store.removeEducation(i); onChange()" class="btn-danger" title="删除">✕</button>
-        </div>
-        <div class="form-grid">
-          <div class="form-row">
-            <label>学校</label>
-            <input v-model="entry.school" placeholder="某大学" @input="onChange" />
+      <div v-if="!collapsedSections.education">
+        <div v-for="(entry, i) in store.education" :key="i" class="entry-card">
+          <div class="entry-card-header">
+            <span class="entry-index">{{ i + 1 }}</span>
+            <button @click="store.removeEducation(i); onChange()" class="btn-danger" title="删除">✕</button>
+          </div>
+          <div class="form-grid">
+            <div class="form-row">
+              <label>学校</label>
+              <input v-model="entry.school" placeholder="某大学" @input="onChange" />
+            </div>
+            <div class="form-row">
+              <label>学位</label>
+              <input v-model="entry.degree" placeholder="计算机科学 学士" @input="onChange" />
+            </div>
           </div>
           <div class="form-row">
-            <label>学位</label>
-            <input v-model="entry.degree" placeholder="计算机科学 学士" @input="onChange" />
+            <label>时间</label>
+            <input v-model="entry.period" placeholder="2014 - 2018" @input="onChange" />
           </div>
         </div>
-        <div class="form-row">
-          <label>时间</label>
-          <input v-model="entry.period" placeholder="2014 - 2018" @input="onChange" />
-        </div>
+        <button v-if="store.education.length === 0" class="btn-add-full" @click="store.addEducation(); onChange()">+ 添加教育经历</button>
+        <button v-else class="btn-add-inline" @click="store.addEducation(); onChange()">+ 添加教育经历</button>
       </div>
     </section>
 
     <!-- 技能 -->
     <section class="form-section">
-      <h3 class="section-header">
-        技能
-        <button class="btn-add" @click="store.addSkillGroup(); onChange()">+ 添加分组</button>
+      <h3 class="section-header" @click="toggleSection('skills')">
+        <span class="section-title">技能</span>
+        <span class="section-indicator" :class="{ expanded: !collapsedSections.skills }">
+          <template v-if="store.skills.length > 0 && collapsedSections.skills">{{ store.skills.length }} 个分组</template>
+          <template v-else-if="collapsedSections.skills">+</template>
+          <template v-else>›</template>
+        </span>
       </h3>
-      <div v-for="(group, i) in store.skills" :key="i" class="entry-card compact">
-        <div class="form-grid">
-          <div class="form-row">
-            <label>分类</label>
-            <input v-model="group.category" placeholder="前端" @input="onChange" />
+      <div v-if="!collapsedSections.skills">
+        <div v-for="(group, i) in store.skills" :key="i" class="entry-card compact">
+          <div class="form-grid">
+            <div class="form-row">
+              <label>分类</label>
+              <input v-model="group.category" placeholder="前端" @input="onChange" />
+            </div>
+            <div class="form-row">
+              <label>技能（用、分隔）</label>
+              <input v-model="group.items" placeholder="React、TypeScript、Vue" @input="onChange" />
+            </div>
           </div>
-          <div class="form-row">
-            <label>技能（用、分隔）</label>
-            <input v-model="group.items" placeholder="React、TypeScript、Vue" @input="onChange" />
-          </div>
+          <button @click="store.removeSkillGroup(i); onChange()" class="btn-danger-sm" title="删除分组">✕ 删除</button>
         </div>
-        <button @click="store.removeSkillGroup(i); onChange()" class="btn-danger-sm" title="删除分组">✕ 删除</button>
+        <button v-if="store.skills.length === 0" class="btn-add-full" @click="store.addSkillGroup(); onChange()">+ 添加技能分组</button>
+        <button v-else class="btn-add-inline" @click="store.addSkillGroup(); onChange()">+ 添加技能分组</button>
       </div>
     </section>
 
     <!-- 自定义区块 -->
     <section v-for="(section, si) in store.customSections" :key="section.key" class="form-section">
-      <h3 class="section-header">
+      <h3 class="section-header" @click="toggleSection(section.key)">
         <span class="section-header-editable">
           <input
             :value="section.label"
@@ -249,42 +281,50 @@
             @input="store.setSectionLabel(section.key, ($event.target as HTMLInputElement).value); onChange()"
           />
         </span>
-        <button class="btn-danger-sm" @click="store.removeCustomSection(si); onChange()">✕ 删除区块</button>
+        <span class="section-indicator" :class="{ expanded: !collapsedSections[section.key] }">
+          <template v-if="section.entries.length > 0 && collapsedSections[section.key]">{{ section.entries.length }} 条</template>
+          <template v-else-if="collapsedSections[section.key]">+</template>
+          <template v-else>›</template>
+        </span>
       </h3>
-      <div v-for="(entry, ei) in section.entries" :key="ei" class="entry-card">
-        <div class="entry-card-header">
-          <span class="entry-index">{{ ei + 1 }}</span>
-          <button @click="store.removeCustomEntry(si, ei); onChange()" class="btn-danger" title="删除">✕</button>
-        </div>
-        <div class="form-grid">
-          <div class="form-row">
-            <label>名称</label>
-            <input v-model="entry.name" placeholder="项目/证书名称" @input="onChange" />
+      <div v-if="!collapsedSections[section.key]">
+        <div v-for="(entry, ei) in section.entries" :key="ei" class="entry-card">
+          <div class="entry-card-header">
+            <span class="entry-index">{{ ei + 1 }}</span>
+            <button @click="store.removeCustomEntry(si, ei); onChange()" class="btn-danger" title="删除">✕</button>
+          </div>
+          <div class="form-grid">
+            <div class="form-row">
+              <label>名称</label>
+              <input v-model="entry.name" placeholder="项目/证书名称" @input="onChange" />
+            </div>
+            <div class="form-row">
+              <label>时间</label>
+              <input v-model="entry.period" placeholder="2023（可选）" @input="onChange" />
+            </div>
           </div>
           <div class="form-row">
-            <label>时间</label>
-            <input v-model="entry.period" placeholder="2023（可选）" @input="onChange" />
+            <label>描述</label>
+            <input v-model="entry.description" placeholder="简短描述..." @input="onChange" />
+          </div>
+          <div class="form-row">
+            <label>链接</label>
+            <input v-model="entry.url" placeholder="https://...（可选）" @input="onChange" />
+          </div>
+          <div class="highlights-section">
+            <label>亮点</label>
+            <div v-for="(h, hi) in entry.highlights" :key="hi" class="highlight-row">
+              <span class="highlight-bullet">•</span>
+              <input v-model="entry.highlights![hi]" placeholder="亮点描述..." @input="onChange" />
+              <button @click="store.removeCustomHighlight(si, ei, hi); onChange()" class="btn-icon" title="删除">✕</button>
+            </div>
+            <button class="btn-add-sm" @click="store.addCustomHighlight(si, ei); onChange()">+ 添加亮点</button>
           </div>
         </div>
-        <div class="form-row">
-          <label>描述</label>
-          <input v-model="entry.description" placeholder="简短描述..." @input="onChange" />
-        </div>
-        <div class="form-row">
-          <label>链接</label>
-          <input v-model="entry.url" placeholder="https://...（可选）" @input="onChange" />
-        </div>
-        <div class="highlights-section">
-          <label>亮点</label>
-          <div v-for="(h, hi) in entry.highlights" :key="hi" class="highlight-row">
-            <span class="highlight-bullet">•</span>
-            <input v-model="entry.highlights![hi]" placeholder="亮点描述..." @input="onChange" />
-            <button @click="store.removeCustomHighlight(si, ei, hi); onChange()" class="btn-icon" title="删除">✕</button>
-          </div>
-          <button class="btn-add-sm" @click="store.addCustomHighlight(si, ei); onChange()">+ 添加亮点</button>
-        </div>
+        <button v-if="section.entries.length === 0" class="btn-add-full" @click="store.addCustomEntry(si); onChange()">+ 添加条目</button>
+        <button v-else class="btn-add-inline" @click="store.addCustomEntry(si); onChange()">+ 添加条目</button>
+        <button class="btn-danger-sm" style="margin-top: 8px;" @click="store.removeCustomSection(si); onChange()">✕ 删除区块</button>
       </div>
-      <button class="btn-add" @click="store.addCustomEntry(si); onChange()">+ 添加条目</button>
     </section>
 
     <!-- 添加自定义区块按钮 -->
@@ -317,7 +357,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue';
+import { ref, reactive, computed } from 'vue';
 import { useResumeStore } from '../stores/resume';
 
 const store = useResumeStore();
@@ -327,6 +367,29 @@ const showSectionManager = ref(false);
 const showAddContactField = ref(false);
 const newContactLabel = ref('');
 const photoFileInput = ref<HTMLInputElement | null>(null);
+
+/** Section 折叠状态：true = 折叠，false = 展开 */
+const collapsedSections = reactive<Record<string, boolean>>({
+  contact: true,     // 联系方式折叠
+  experience: false, // 工作经历展开（第一个主要内容区）
+  education: true,   // 教育背景折叠
+  skills: true,      // 技能折叠
+});
+
+function toggleSection(key: string) {
+  collapsedSections[key] = !collapsedSections[key];
+}
+
+function getEntryCount(key: string): number {
+  switch (key) {
+    case 'contact': return store.contactFields.length;
+    case 'experience': return store.experience.length;
+    case 'education': return store.education.length;
+    case 'skills': return store.skills.length;
+    case 'custom': return store.customSections.length;
+    default: return 0;
+  }
+}
 
 /** 双栏布局才显示跨栏选择 */
 const isTwoColumn = computed(() =>
@@ -399,9 +462,9 @@ function onPhotoUpload(e: Event) {
 }
 
 .form-section {
-  margin-bottom: 24px;
-  padding-bottom: 24px;
-  border-bottom: 1px solid #f5f5f5;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #fafafa;
 }
 
 .form-section:last-child {
@@ -409,24 +472,57 @@ function onPhotoUpload(e: Event) {
 }
 
 .section-header {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
-  color: #374151;
-  margin-bottom: 14px;
+  color: #4B5563;
+  margin-bottom: 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.section-header-clickable {
   cursor: pointer;
   user-select: none;
+  transition: color 0.15s;
 }
 
-.section-header-clickable:hover {
-  color: #1f2937;
+.section-header:hover {
+  color: #374151;
+}
+
+.section-header-static {
+  cursor: default;
+}
+
+.section-header-static:hover {
+  color: #adb5bd;
+}
+
+.section-title {
+  flex: 1;
+}
+
+.section-indicator {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #9CA3AF;
+  margin-left: 8px;
+}
+
+/* CSS chevron 箭头 */
+.section-indicator::before {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-right: 1.5px solid #9CA3AF;
+  border-bottom: 1.5px solid #9CA3AF;
+  transform: rotate(45deg);
+  transition: transform 0.2s;
+}
+
+.section-indicator.expanded::before {
+  transform: rotate(225deg);
 }
 
 .form-row {
@@ -436,30 +532,33 @@ function onPhotoUpload(e: Event) {
 .form-row label {
   display: block;
   font-size: 11px;
-  color: #9ca3af;
-  margin-bottom: 5px;
+  color: #6B7280;
+  margin-bottom: 4px;
   font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.3px;
 }
 
 .form-row input,
 .form-row textarea {
   width: 100%;
-  padding: 8px 12px;
-  border: 1px solid #e5e7eb;
-  border-radius: 6px;
-  font-size: 14px;
-  transition: all 0.15s;
+  padding: 7px 10px;
+  border: 1px solid #f0f0f0;
+  border-radius: 4px;
+  font-size: 13px;
+  transition: border-color 0.15s;
   background: #fff;
   color: #1f2937;
+}
+
+/* 辅助字段（时间、链接、描述）颜色稍淡 */
+.form-row:has(> label:nth-child(1):not(:empty)):nth-child(n+3) input,
+.form-row:has(> label:first-child:first-of-type) input:has(~ .form-row input) {
+  color: #6B7280;
 }
 
 .form-row input:focus,
 .form-row textarea:focus {
   outline: none;
-  border-color: #9ca3af;
-  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+  border-color: #d1d5db;
 }
 
 .form-row textarea {
@@ -492,7 +591,7 @@ function onPhotoUpload(e: Event) {
   border-radius: 6px;
   font-size: 12px;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: all 0.15s ease;
   white-space: nowrap;
 }
 
@@ -500,6 +599,10 @@ function onPhotoUpload(e: Event) {
   background: #f9fafb;
   border-color: #d1d5db;
   color: #374151;
+}
+
+.btn-upload:active {
+  transform: scale(0.98);
 }
 
 .btn-clear-photo {
@@ -537,64 +640,74 @@ function onPhotoUpload(e: Event) {
 .form-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+/* Entry 内主要字段（公司、职位）稍突出 */
+.form-grid .form-row input {
+  font-weight: 500;
+  color: #374151;
 }
 
 .entry-card {
-  background: #fafafa;
-  border: 1px solid #f0f0f0;
-  border-radius: 8px;
-  padding: 14px;
-  margin-bottom: 12px;
-  transition: all 0.15s;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0 0 20px 0;
+  margin-bottom: 0;
+  border-bottom: 1px solid #f0f0f0;
 }
 
-.entry-card:hover {
-  border-color: #e5e7eb;
+.entry-card:last-child {
+  border-bottom: none;
+}
+
+.entry-card:hover .entry-actions {
+  opacity: 1;
 }
 
 .entry-card.compact {
-  padding: 10px 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid #f0f0f0;
 }
 
 .entry-card-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
 
 .entry-index {
-  font-size: 11px;
-  font-weight: 600;
-  color: #9ca3af;
-  background: #f5f5f5;
-  padding: 2px 8px;
-  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 500;
+  color: #d1d5db;
 }
 
 .entry-actions {
   display: flex;
-  gap: 4px;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity 0.15s;
 }
 
 .entry-actions button {
-  width: 26px;
-  height: 26px;
-  border: 1px solid transparent;
+  width: 24px;
+  height: 24px;
+  border: none;
   border-radius: 4px;
   background: transparent;
   cursor: pointer;
-  font-size: 11px;
+  font-size: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.15s;
-  color: #9ca3af;
+  transition: color 0.15s;
+  color: #d1d5db;
 }
 
 .entry-actions button:hover:not(:disabled) {
-  background: #f0f0f0;
   color: #6b7280;
 }
 
@@ -604,17 +717,15 @@ function onPhotoUpload(e: Event) {
 }
 
 .highlights-section {
-  margin-top: 12px;
+  margin-top: 10px;
 }
 
 .highlights-section > label {
   display: block;
   font-size: 11px;
-  color: #9ca3af;
-  margin-bottom: 8px;
+  color: #6B7280;
+  margin-bottom: 6px;
   font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.3px;
 }
 
 .highlight-row {
@@ -626,58 +737,88 @@ function onPhotoUpload(e: Event) {
 
 .highlight-bullet {
   color: #d1d5db;
-  font-weight: bold;
   flex-shrink: 0;
-  font-size: 14px;
+  font-size: 12px;
 }
 
 .highlight-row input {
   flex: 1;
   padding: 6px 10px;
-  border: 1px solid #e5e7eb;
-  border-radius: 6px;
+  border: 1px solid #f0f0f0;
+  border-radius: 4px;
   font-size: 13px;
-  transition: all 0.15s;
+  transition: border-color 0.15s;
 }
 
 .highlight-row input:focus {
   outline: none;
-  border-color: #9ca3af;
-  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+  border-color: #d1d5db;
 }
 
 .btn-add {
-  font-size: 12px;
-  padding: 5px 12px;
-  border: 1px dashed #d1d5db;
-  border-radius: 6px;
-  background: #fafafa;
-  color: #6b7280;
+  font-size: 11px;
+  padding: 4px 0;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: #adb5bd;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: color 0.15s;
+  font-weight: 400;
 }
 
 .btn-add:hover {
-  background: #f5f5f5;
-  border-color: #9ca3af;
-  color: #374151;
+  color: #6b7280;
+}
+
+.btn-add-full {
+  width: 100%;
+  padding: 10px;
+  border: 1px dashed #e5e7eb;
+  border-radius: 6px;
+  background: transparent;
+  color: #9ca3af;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+  margin-top: 8px;
+}
+
+.btn-add-full:hover {
+  border-color: #d1d5db;
+  color: #6b7280;
+  background: #fafafa;
+}
+
+.btn-add-inline {
+  display: inline-block;
+  padding: 4px 0;
+  border: none;
+  background: transparent;
+  color: #adb5bd;
+  font-size: 11px;
+  cursor: pointer;
+  transition: color 0.15s;
+  margin-top: 8px;
+}
+
+.btn-add-inline:hover {
+  color: #6b7280;
 }
 
 .btn-add-sm {
-  font-size: 11px;
-  padding: 3px 8px;
-  border: 1px dashed #e5e7eb;
+  font-size: 10px;
+  padding: 2px 0;
+  border: none;
   border-radius: 4px;
   background: transparent;
-  color: #9ca3af;
+  color: #adb5bd;
   cursor: pointer;
   margin-top: 6px;
-  transition: all 0.15s;
+  transition: color 0.15s;
 }
 
 .btn-add-sm:hover {
-  background: #fafafa;
-  border-color: #9ca3af;
   color: #6b7280;
 }
 
@@ -746,18 +887,16 @@ function onPhotoUpload(e: Event) {
   border-bottom: 1px dashed #d1d5db;
   background: transparent;
   font-size: 12px;
-  font-weight: 600;
-  color: #374151;
+  font-weight: 500;
+  color: #6b7280;
   padding: 0 2px;
   width: auto;
   min-width: 60px;
-  text-transform: uppercase;
-  letter-spacing: 0.3px;
 }
 
 .inline-edit:focus {
   outline: none;
-  border-bottom-color: #374151;
+  border-bottom-color: #6b7280;
 }
 
 .btn-add-section {
@@ -926,52 +1065,52 @@ function onPhotoUpload(e: Event) {
   width: 30px;
   flex-shrink: 0;
   padding: 5px 4px;
-  border: 1px solid #e5e7eb;
-  border-radius: 6px;
+  border: 1px solid #f0f0f0;
+  border-radius: 4px;
   font-size: 12px;
   text-align: center;
-  background: #fafafa;
+  background: transparent;
 }
 
 .contact-icon-input:focus {
   outline: none;
-  border-color: #9ca3af;
+  border-color: #d1d5db;
 }
 
 .contact-value {
   flex: 1;
   min-width: 0;
   padding: 6px 10px;
-  border: 1px solid #e5e7eb;
-  border-radius: 6px;
+  border: 1px solid #f0f0f0;
+  border-radius: 4px;
   font-size: 13px;
-  transition: all 0.15s;
+  transition: border-color 0.15s;
 }
 
 .contact-value:focus {
   outline: none;
-  border-color: #9ca3af;
-  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+  border-color: #d1d5db;
 }
 
 /* 产出分组卡片 */
 .groups-section {
-  margin-top: 12px;
+  margin-top: 10px;
 }
 
 .groups-section > label {
   display: block;
   font-size: 11px;
-  color: #9ca3af;
-  margin-bottom: 8px;
+  color: #6B7280;
+  margin-bottom: 6px;
   font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.3px;
 }
 
 .group-card {
-  background: #fff;
-  border: 1px dashed #e5e7eb;
+  background: transparent;
+  border: none;
+  border-left: 2px solid #f0f0f0;
+  padding-left: 12px;
+  margin-bottom: 10px;
 }
 
 /* 区块管理 */

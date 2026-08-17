@@ -25,8 +25,21 @@
         </span>
       </div>
     </div>
+    <!-- 错误状态 -->
+    <div v-if="store.renderError" class="error-state">
+      <div class="error-icon">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+      </div>
+      <div class="error-title">渲染失败</div>
+      <div class="error-desc">{{ store.renderError }}</div>
+      <button class="retry-btn" @click="store.fetchPreview()">重试</button>
+    </div>
     <!-- 空状态引导 -->
-    <div v-if="!store.previewHTML && !store.isLoading" class="empty-state">
+    <div v-else-if="!store.previewHTML && !store.isLoading" class="empty-state">
       <div class="empty-illustration">
         <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
           <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
@@ -60,13 +73,17 @@
       </div>
     </div>
     <!-- 简历预览 -->
-    <div v-else class="preview-viewport">
+    <div v-if="store.previewHTML && !store.renderError" class="preview-viewport">
       <iframe
         ref="iframeRef"
         :srcdoc="store.previewHTML"
         class="preview-iframe"
+        :class="{ loading: store.isLoading }"
         @load="onIframeLoad"
       ></iframe>
+      <div v-if="store.isLoading" class="loading-overlay">
+        <div class="loading-spinner"></div>
+      </div>
     </div>
   </div>
 </template>
@@ -283,6 +300,51 @@ defineExpose({ printPDF });
   50% { opacity: 0.5; transform: scale(0.8); }
 }
 
+/* 错误状态 */
+.error-state {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.error-icon {
+  color: #fca5a5;
+  margin-bottom: 16px;
+}
+
+.error-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 8px;
+}
+
+.error-desc {
+  font-size: 13px;
+  color: #9ca3af;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.retry-btn {
+  padding: 8px 20px;
+  background: #fff;
+  color: #374151;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.retry-btn:hover {
+  background: #f9fafb;
+  border-color: #d1d5db;
+}
+
 /* 空状态引导 */
 .empty-state {
   flex: 1;
@@ -369,6 +431,7 @@ defineExpose({ printPDF });
   align-items: flex-start;
   padding: 24px;
   overflow: auto;
+  position: relative;
 }
 
 .preview-iframe {
@@ -379,5 +442,31 @@ defineExpose({ printPDF });
   border: none;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.08);
   border-radius: 4px;
+  transition: opacity 0.2s;
+}
+
+.preview-iframe.loading {
+  opacity: 0.7;
+}
+
+.loading-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.loading-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #e5e7eb;
+  border-top-color: #374151;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
 }
 </style>

@@ -193,7 +193,7 @@ function handleClear() {
 </script>
 
 <style>
-/* 全局样式 */
+/* 全局样式 & Design Tokens */
 * {
   margin: 0;
   padding: 0;
@@ -203,6 +203,30 @@ function handleClear() {
 html, body, #app {
   height: 100%;
   overflow: hidden;
+}
+
+:root {
+  /* 文字层级 */
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-base: 14px;
+  --text-lg: 15px;
+  --text-xl: 18px;
+
+  /* 间距 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* 圆角 */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-full: 9999px;
 }
 
 body {
@@ -357,11 +381,15 @@ body {
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.15s;
+  transition: all 0.15s ease;
 }
 
 .btn-primary:hover {
   background: #111827;
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
 }
 
 .btn-secondary {
@@ -542,12 +570,14 @@ body {
   background: #fafafa;
   border: 1px solid #f0f0f0;
   border-radius: 8px;
-  transition: all 0.15s;
+  transition: all 0.2s ease;
+  cursor: pointer;
 }
 
 .manager-item:hover {
   background: #f5f5f5;
   border-color: #e5e7eb;
+  transform: translateY(-1px);
 }
 
 .manager-item.active {
